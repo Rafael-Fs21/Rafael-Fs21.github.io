@@ -565,11 +565,12 @@
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 20px;
     }
 
     .project-card {
+      grid-column: span 2;
       background-color: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -577,6 +578,14 @@
       display: flex;
       flex-direction: column;
       transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .project-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .project-card:nth-child(5) {
+      grid-column: 4 / span 2;
     }
 
     .project-card:hover {
@@ -967,6 +976,11 @@
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .project-card,
+      .project-card:nth-child(4),
+      .project-card:nth-child(5) {
+        grid-column: auto;
+      }
       .about-grid,
       .contact-panel {
         grid-template-columns: 1fr;
@@ -1141,7 +1155,7 @@
         <div class="pillars-strip">
           <div class="pillar-item">
             <div class="pillar-label">Infraestrutura &amp; Redes</div>
-            <div class="pillar-desc">Cabeamento, Wi-Fi corporativo, VPN e firewall</div>
+            <div class="pillar-desc">Cabeamento, Wi-Fi corporativo, roteadores e VPN</div>
           </div>
           <div class="pillar-item">
             <div class="pillar-label">Sistemas &amp; ERP</div>
@@ -1197,14 +1211,14 @@
             <ul class="service-list">
               <li><strong>Cabeamento estruturado e racks:</strong> passagem, crimpagem, testes e identificação de pontos de rede, organização de patch panels, switches e proteção elétrica contra surtos (DPS).</li>
               <li><strong>Wi-Fi corporativo e cobertura:</strong> dimensionamento e posicionamento de access points para áreas comerciais e depósitos, eliminando zonas sem sinal e quedas de conexão.</li>
-              <li><strong>Roteadores, failover e VPNs:</strong> configuração de equipamentos profissionais (como MikroTik e pfSense), redundância de links de internet, controle de banda e interligação segura entre unidades via VPN (WireGuard / IPsec).</li>
-              <li><strong>Segurança de rede e segmentação:</strong> separação de redes por VLANs (corporativo, equipamentos, CFTV e visitantes), regras de firewall, endurecimento (hardening) e monitoramento de acessos.</li>
+              <li><strong>Roteadores, failover e VPNs:</strong> configuração de equipamentos profissionais (como MikroTik), redundância de links de internet, controle de banda e interligação segura entre unidades via VPN (WireGuard).</li>
+              <li><strong>Segmentação de rede, controle e CFTV:</strong> separação de redes por VLANs (corporativo, equipamentos e visitantes) com controle via software (como WiseFi), endurecimento (hardening), monitoramento de acessos e administração de sistemas de CFTV já implantados.</li>
             </ul>
 
             <div class="service-tags">
               <span class="tag">MikroTik</span>
-              <span class="tag">pfSense</span>
               <span class="tag">VLAN</span>
+              <span class="tag">WiseFi</span>
               <span class="tag">VPN WireGuard</span>
               <span class="tag">Wi-Fi Corporativo</span>
             </div>
@@ -1233,13 +1247,14 @@
             <ul class="service-list">
               <li><strong>Auxílio nas rotinas de ERP:</strong> suporte prático ao dia a dia de vendas, faturamento, cadastros, estoque e expedição, incluindo experiência em ERP Sankhya e sistemas de gestão comercial.</li>
               <li><strong>Configuração e padronização:</strong> ajustes de parâmetros locais, perfis de acesso, permissões por setor, conexões em rede e validação de fluxos para reduzir erros operacionais.</li>
-              <li><strong>Usuários, servidores e e-mails:</strong> criação e gestão de contas em Active Directory, controle de pastas compartilhadas (RBAC), DHCP, DNS e configuração de contas e aliases de e-mail corporativo.</li>
+              <li><strong>Usuários, servidores e e-mails comerciais:</strong> criação e gestão de contas em Active Directory, controle de pastas compartilhadas (RBAC), DHCP, DNS, além da criação e gerenciamento de e-mails comerciais (contas, aliases e acessos) em plataformas como KingHost.</li>
               <li><strong>Suporte técnico e documentação:</strong> diagnóstico presencial ou remoto com foco na causa raiz, criação de procedimentos operacionais (POPs) claros e estruturação de filas de atendimento (como Zammad).</li>
             </ul>
 
             <div class="service-tags">
               <span class="tag">ERP Sankhya</span>
               <span class="tag">Active Directory</span>
+              <span class="tag">KingHost</span>
               <span class="tag">Zammad</span>
               <span class="tag">Suporte Remoto</span>
               <span class="tag">POPs</span>
@@ -1266,7 +1281,7 @@
             </p>
 
             <ul class="service-list">
-              <li><strong>Formatação profissional e setup:</strong> instalação limpa de Windows ou Linux, drivers atualizados, BIOS/firmware, configuração de perfil de trabalho e pacotes essenciais prontos para uso.</li>
+              <li><strong>Formatação profissional e setup:</strong> instalação limpa de Windows ou Linux, drivers atualizados, BIOS/firmware, configuração de perfil de trabalho e pacotes essenciais Office e outros prontos para uso.</li>
               <li><strong>Otimização e upgrades de hardware:</strong> diagnóstico de lentidão, clonagem e migração para SSD SATA ou NVMe, expansão de memória RAM e ajustes de inicialização e estabilidade do sistema.</li>
               <li><strong>Manutenção preventiva física:</strong> limpeza interna detalhada, remoção de poeira, verificação de ventoinhas e troca de pasta térmica para evitar superaquecimento e desligamentos inesperados.</li>
               <li><strong>Backup e diagnóstico preventivo:</strong> cópia segura dos arquivos antes de intervenções, checagem de saúde de discos (SMART) e verificação de fontes e proteção elétrica das estações.</li>
@@ -1344,9 +1359,9 @@
 
           <article class="project-card reveal">
             <span class="project-meta">Redes &amp; Segurança</span>
-            <h3 class="project-title">MikroTik · Firewall, Roteamento e Hardening</h3>
+            <h3 class="project-title">MikroTik · Roteamento, VPN e Hardening</h3>
             <p class="project-desc">
-              Aplicação de regras de proteção de borda, segmentação de tráfego, boas práticas de endurecimento do RouterOS e migração documentada de scripts de configuração.
+              Segmentação de tráfego, configuração de túneis VPN (WireGuard), boas práticas de endurecimento (hardening) do RouterOS e migração documentada de scripts de configuração.
             </p>
           </article>
 
@@ -1371,14 +1386,6 @@
             <h3 class="project-title">Proxmox VE &amp; Ambientes Linux</h3>
             <p class="project-desc">
               Provisionamento de máquinas virtuais, snapshots, redes internas isoladas e testes seguros de infraestrutura antes da entrada em produção.
-            </p>
-          </article>
-
-          <article class="project-card reveal">
-            <span class="project-meta">Segurança Perimetral</span>
-            <h3 class="project-title">pfSense · Firewall &amp; Segmentação</h3>
-            <p class="project-desc">
-              Controle granular de acesso, políticas de filtragem, NAT e arquitetura segmentada para proteção de redes locais e serviços internos.
             </p>
           </article>
         </div>
